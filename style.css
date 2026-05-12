@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#corazones-background {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+.corazon-volador {
+    position: absolute;
+    color: #ff4d4d;
+    font-size: 20px;
+    animation: volar 4s linear infinite;
+    opacity: 0;
+}
+
+@keyframes volar {
+    0% { transform: translateZ(0) scale(0.5); opacity: 0; }
+    10% { opacity: 0.8; }
+    100% { transform: translateZ(800px) scale(6); opacity: 0; }
+}
+
+.contenedor-principal {
+    position: relative;
+    z-index: 10;
+}
+
+/* CORAZÓN CORREGIDO */
+.corazon-centro {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    background-color: #ff0000;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.corazon-centro::before,
+.corazon-centro::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background-color: #ff0000;
+    border-radius: 50%;
+}
+
+.corazon-centro::before { top: -150px; left: 0; }
+.corazon-centro::after { left: 150px; top: 0; }
+
+.contenido {
+    transform: rotate(45deg); /* Endereza el texto */
+    position: absolute;
+    z-index: 15;
+    width: 350px; /* Un poco más ancho para el texto */
+    text-align: center;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+#btn-si { background-color: #2ecc71; color: white; }
+#btn-no { background-color: #333; color: white; }
